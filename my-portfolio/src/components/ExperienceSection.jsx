@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaCertificate, FaUserTie, FaUsers } from 'react-icons/fa';
+import { FaGraduationCap, FaCertificate, FaUserTie, FaUsers, FaTrophy } from 'react-icons/fa';
 
 export default function ExperienceSection() {
   const certifications = [
@@ -253,13 +253,31 @@ export default function ExperienceSection() {
               />
             </div>
 
-            <ExperienceCard
-              title="Software Engineer Intern"
-              period="Sep 2025 - Present"
-              company="Mobitel (Pvt) Ltd · Internship"
-              location="Colombo, Western Province, Sri Lanka · Hybrid"
-              bullets={[]}
-            />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <ExperienceCard
+                title="Risk and Compliance Intern"
+                period="Mar 2026 - Oct 2026"
+                company="Ceybank Asset Management Limited · Internship"
+                location="Colombo, Sri Lanka"
+                bullets={[
+                  "Monitored daily fund liquidity, regulatory exposure limits, and fund performance, conducting financial analysis and peer comparisons to support risk management activities.",
+                  "Developed an Excel VBA automation to consolidate daily liquidity data from multiple fund workbooks, reducing repetitive manual reporting tasks.",
+                  "Supported KYC, sanctions screening, compliance documentation, and equity research activities using Microsoft Excel and MF360."
+                ]}
+              />
+
+              <ExperienceCard
+                title="Software Engineer Intern"
+                period="Sep 2025 - Mar 2026"
+                company="Sri Lanka Telecom PLC (SLT) · Internship"
+                location="Colombo, Western Province, Sri Lanka · Hybrid"
+                bullets={[
+                  "Developed full-stack and backend solutions using React, Spring Boot, MySQL, and REST APIs, implementing business requirements, CRUD operations, database integration, and role-based access control.",
+                  "Contributed to TalentTrail, e-Channeling System Revamp, and Seat Reservation System projects, supporting microservices development, API integration, and system implementation.",
+                  "Performed API testing, debugging, and version control using Postman and Git/GitHub, with exposure to Docker, Kubernetes, JWT authentication, and SDLC practices."
+                ]}
+              />
+            </div>
           </ShowcaseCard>
 
           <ShowcaseCard index={1} className="lg:col-span-2">
@@ -274,15 +292,17 @@ export default function ExperienceSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <EducationCard 
                 title="BSc (Hons) in Information Technology (Specialized in SE)"
-                period="2023 - 2027"
+                period="2023 - Expected 2027"
                 institution="Sri Lanka Institute of Information Technology (SLIIT)"
-                achievement="Dean's List - Year 2 Semester 2"
+                details="4th Year 2nd Semester · Weighted GPA: 3.52 / 4.00"
+                achievement="SLIIT Dean's List — Year 2 Semester 2 & Year 4 Semester 1"
               />
 
               <EducationCard 
-                title="B.B.Mgt Honours in Financial Engineering"
-                period="2023 - 2027"
+                title="Bachelor of Business Management Honours in Financial Engineering"
+                period="2023 - Expected 2027"
                 institution="University of Kelaniya"
+                details="4th Year 2nd Semester · Current GPA: 3.40 / 4.00"
               />
               <EducationCard 
                 title="3 A's for Advanced Level (Commerce Stream)"
@@ -330,25 +350,28 @@ export default function ExperienceSection() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <ExtracurricularCard 
-                title="Dev- Subcommittee Member"
+                title="Dev Subcommittee Member"
                 period="Aug 2025 - Present"
-                organization="Mozilla Campus Club of SLIIT · Malabe, Western Province, Sri Lanka "
+                organization="Mozilla Campus Club of SLIIT · Malabe, Western Province, Sri Lanka"
+                description="Contributed to open-source web projects and technical workshops, applying analytical thinking."
+                award="Event Moderator Award — SLIIT Mozilla Awards 2025/26"
               />
               <ExtracurricularCard 
-                title="TV- Subcommittee Member"
+                title="TV Subcommittee Member"
                 period="Aug 2025 - Present"
-                organization="Mozilla Campus Club of SLIIT · Malabe, Western Province, Sri Lanka "
+                organization="Mozilla Campus Club of SLIIT · Malabe, Western Province, Sri Lanka"
+                description="Coordinated media production for technology events, demonstrating leadership and teamwork."
               />
               <ExtracurricularCard 
                 title="Project Group Leader"
                 period="2023-2024 (Year 1 & 2)"
                 organization="SLIIT"
-                //description="Led student project teams during Year 1 Semester 1 & 2 and Year 2 Semester 1 (2021-2022), coordinating group work, managing timelines, and ensuring successful project delivery."
               />              
               <ExtracurricularCard 
                 title="Organizing Committee Member"
                 period="March 2019 - March 2020"
                 organization="Social Services Society, Visakha Vidyalaya"
+                description="Utilized problem-solving to lead community outreach and fundraising initiatives."
               />
               <ExtracurricularCard 
                 title="Recorder Playing Competitions"
@@ -430,7 +453,7 @@ function ExperienceCard({ title, period, company, location, bullets }) {
   )
 }
 
-function EducationCard({ title, period, institution, achievement }) {
+function EducationCard({ title, period, institution, details, achievement }) {
   return (
     <motion.div 
       whileHover={{ y: -5 }}
@@ -447,9 +470,12 @@ function EducationCard({ title, period, institution, achievement }) {
         <div className="w-2 h-2 bg-teal-400 rounded-full"></div>
         <p className="text-gray-300">{institution}</p>
       </div>
+      {details && (
+        <p className="text-sky-200/80 text-sm mt-2">{details}</p>
+      )}
       {achievement && (
         <div className="mt-3 flex items-center gap-2">
-          <div className="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></div>
+          <div className="w-2 h-2 bg-amber-400 rounded-full animate-pulse flex-shrink-0"></div>
           <p className="text-amber-300 font-medium text-sm">{achievement}</p>
         </div>
       )}
@@ -479,23 +505,34 @@ function CertificationCard({ title, provider, date }) {
   )
 }
 
-function ExtracurricularCard({ title, period, organization }) {
+function ExtracurricularCard({ title, period, organization, description, award }) {
   return (
     <motion.div 
       whileHover={{ y: -5 }}
       className="mb-4 bg-gradient-to-br from-amber-900/30 to-orange-900/30 backdrop-blur-sm 
                 rounded-xl p-4 border border-white/10
                 shadow-lg hover:shadow-xl hover:shadow-amber-500/10
-                transition-all duration-300"
+                transition-all duration-300 flex flex-col"
     >
       <div className="flex justify-between items-start flex-wrap gap-2">
         <h4 className="text-lg font-semibold text-amber-200">{title}</h4>
         <span className="text-xs text-blue-300 bg-slate-800/50 px-2 py-1 rounded">{period}</span>
       </div>
       <div className="flex items-center gap-2 mt-1">
-        <div className="w-1.5 h-1.5 bg-amber-400 rounded-full"></div>
+        <div className="w-1.5 h-1.5 bg-amber-400 rounded-full flex-shrink-0"></div>
         <p className="text-gray-300 text-sm">{organization}</p>
       </div>
+      {description && (
+        <p className="text-gray-300/90 text-xs sm:text-sm mt-2 leading-relaxed">
+          {description}
+        </p>
+      )}
+      {award && (
+        <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-medium self-start">
+          <FaTrophy className="text-amber-300 flex-shrink-0" />
+          <span>{award}</span>
+        </div>
+      )}
     </motion.div>
   )
 }

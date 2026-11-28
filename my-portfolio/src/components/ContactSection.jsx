@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { FaEnvelope, FaPhone, FaGlobe, FaLinkedin, FaGithub, FaMapMarkerAlt } from 'react-icons/fa'
-import { SiThreedotjs } from 'react-icons/si'
 
 export default function ContactSection() {
   return (
@@ -88,7 +87,7 @@ export default function ContactSection() {
             </span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-sky-200 max-w-md sm:max-w-xl md:max-w-2xl mx-auto">
-            Excited to grow and contribute — I'm currently seeking internship opportunities where I can bring ideas to life and learn from the best.
+            Open to graduate opportunities in software engineering, AI/ML, quantitative finance, research collaborations, and undergraduate teaching.
           </p>
         </motion.div>
         
@@ -153,8 +152,8 @@ function ContactInfo() {
         />
         <ContactItem 
           icon={<FaMapMarkerAlt className="text-cyan-300 text-lg md:text-xl" />}
-          text="Colombo, Sri Lanka"
-          link="https://goo.gl/maps/yourlocation"
+          text="Homagama, Sri Lanka"
+          link="https://www.google.com/maps/place/Homagama,+Sri+Lanka"
           pulseColor="bg-teal-400"
         />
       </div>
@@ -180,9 +179,9 @@ function ContactInfo() {
             color="bg-gray-800"
           />
           <SocialLink 
-            href="https://threejs.org"
-            icon={<SiThreedotjs className="text-lg md:text-xl" />}
-            color="bg-sky-800"
+            href="mailto:kavinigamalathofficial@gmail.com"
+            icon={<FaEnvelope className="text-lg md:text-xl" />}
+            color="bg-sky-700"
           />
         </div>
       </div>

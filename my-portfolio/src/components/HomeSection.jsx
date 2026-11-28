@@ -2,10 +2,22 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Sphere } from "@react-three/drei";
-import { FiDownload, FiGithub, FiBook, FiCode, FiAward, FiUser, FiStar } from "react-icons/fi";
-import { FaReact,FaTools, FaFigma,FaNodeJs, FaPython, FaJava,FaDocker } from "react-icons/fa";
-import { SiJavascript,SiPostman, SiMysql, SiMongodb, SiExpress, SiFramer,SiVite,SiCplusplus } from "react-icons/si";
-import { IoHardwareChip, IoShieldCheckmark } from 'react-icons/io5';
+import { FiDownload, FiGithub, FiBook, FiCode, FiUser, FiStar } from "react-icons/fi";
+import { FaReact, FaNodeJs, FaPython, FaJava, FaDocker, FaBrain } from "react-icons/fa";
+import {
+  SiJavascript,
+  SiPostman,
+  SiMysql,
+  SiMongodb,
+  SiExpress,
+  SiCplusplus,
+  SiSpringboot,
+  SiKotlin,
+  SiTensorflow,
+  SiScikitlearn,
+  SiFirebase,
+} from "react-icons/si";
+import { IoShieldCheckmark } from 'react-icons/io5';
 
 // 3D Profile Sphere Component
 function ProfileSphere() {
@@ -66,11 +78,12 @@ function ProfileImage() {
   );
 }
 
-function EducationItem({ degree, institution }) {
+function EducationItem({ degree, institution, details }) {
   return (
     <div className="mt-3 pl-4 border-l-2 border-sky-400/50">
       <p className="text-white font-medium">{degree}</p>
       <p className="text-sky-200 text-sm">{institution}</p>
+      {details && <p className="text-sky-300/90 text-xs mt-0.5">{details}</p>}
     </div>
   );
 }
@@ -89,21 +102,18 @@ function ProfileContent({ githubStats }) {
             </span>
         </h2>
         <div className="flex items-center justify-center md:justify-start gap-2 mt-2">
-          <FiUser className="text-sky-300" />
-          <h2 className="text-xl text-sky-200">
-            23yrs, Financial Engineering Student
+          <FiUser className="text-sky-300 flex-shrink-0" />
+          <h2 className="text-lg md:text-xl text-sky-200">
+            Software Engineering & Financial Engineering Undergraduate
           </h2>
         </div>
         
         <p className="mt-4 text-sky-100 max-w-2xl mx-auto md:mx-0 text-justify">
-          I'm a Financial Engineering undergraduate pursuing a Bachelor of Business Management in Financial Engineering, alongside
-          a BSc (Hons) in Software Engineering, with a strong foundation in financial analysis, quantitative techniques, and
-          data-driven decision making. Experienced in applying programming and analytical skills to financial modeling, business
-          analytics, automation, and fintech-related solutions. Actively seeking a finance or financial engineering internship to
-          contribute to investment analysis, risk management, fintech development, or corporate finance operations.
-          {/* I'm a passionate Software Engineering student at SLIIT, specializing in 
-          modern web development, AI applications, and cloud technologies. 
-          Dedicated to creating elegant solutions through clean code and innovative thinking. */}
+          Software Engineering and Financial Engineering undergraduate with practical experience in Artificial Intelligence,
+          Machine Learning, Deep Learning, Python programming, and full-stack software development. Experienced in building
+          predictive models, LSTM-based forecasting, and computer vision applications through undergraduate research—including
+          a research paper selected for publication at IEEE ICAC 2026. Industry experience spanning full-stack and backend
+          engineering, REST API integration, database management, and financial risk & compliance analytics.
         </p>
 
         <div className="mt-6">
@@ -112,14 +122,15 @@ function ProfileContent({ githubStats }) {
             <h3 className="text-lg font-semibold">Education</h3>
           </div>
           <EducationItem 
-            degree="B.B.Mgt Honours in Financial Engineering"
-            institution="University of Kelaniya"
+            degree="BSc (Hons) in Information Technology Specialising in Software Engineering"
+            institution="Sri Lanka Institute of Information Technology (SLIIT)"
+            details="4th Year 2nd Semester · Weighted GPA: 3.52/4.00 · Dean's List (Y2S2 & Y4S1)"
           />
           <EducationItem 
-            degree="BSc (Hons) in Information Technology Specialising in Software Engineering"
-            institution="Sri Lanka Institute of Information Technology"
+            degree="B.B.Mgt Honours in Financial Engineering"
+            institution="University of Kelaniya"
+            details="4th Year 2nd Semester · GPA: 3.40/4.00 · Expected 2027"
           />
-          
         </div>
 
         <div className="mt-6">
@@ -128,24 +139,24 @@ function ProfileContent({ githubStats }) {
             <h3 className="text-lg font-semibold">Technical Skills</h3>
           </div>
           <div className="flex flex-wrap gap-3 mt-3 justify-center md:justify-start">
-            <SkillBadge skill="JavaScript" icon={<SiJavascript className="text-yellow-300" />} />
-            <SkillBadge skill="Docker" icon={<FaDocker className="text-blue-400" />} />
-            <SkillBadge skill="React" icon={<FaReact className="text-cyan-400" />} />
-            <SkillBadge skill="Node.js" icon={<FaNodeJs className="text-green-500" />} />
             <SkillBadge skill="Python" icon={<FaPython className="text-blue-400" />} />
+            <SkillBadge skill="Machine Learning" icon={<FaBrain className="text-pink-400" />} />
+            <SkillBadge skill="TensorFlow" icon={<SiTensorflow className="text-orange-400" />} />
+            <SkillBadge skill="Scikit-learn" icon={<SiScikitlearn className="text-amber-400" />} />
             <SkillBadge skill="Java" icon={<FaJava className="text-red-500" />} />
-            <SkillBadge skill="MongoDB" icon={<SiMongodb className="text-green-400" />} />
-            <SkillBadge skill="JWT Authentication"  icon={<IoShieldCheckmark className="text-green-500" /> }/>
-            <SkillBadge skill="Vite"  icon={<SiVite className="text-yellow-500" /> }/>
-            <SkillBadge skill="CI/CD Pipelines" icon={<FaTools className="text-purple-400" />} />
-            <SkillBadge skill="Figma" icon={<FaFigma className="text-purple-500" /> }/>
-            <SkillBadge skill="Postman" icon={<SiPostman className="text-orange-500" /> }/>
-            <SkillBadge skill="Framer Motion" icon={<SiFramer className="text-blue-500" /> }/>
-            <SkillBadge skill="C/C++" icon={<SiCplusplus className="text-blue-600" /> }/>
+            <SkillBadge skill="Spring Boot" icon={<SiSpringboot className="text-green-400" />} />
+            <SkillBadge skill="JavaScript" icon={<SiJavascript className="text-yellow-300" />} />
+            <SkillBadge skill="React.js" icon={<FaReact className="text-cyan-400" />} />
+            <SkillBadge skill="Node.js" icon={<FaNodeJs className="text-green-500" />} />
             <SkillBadge skill="Express.js" icon={<SiExpress className="text-gray-300" />} />
+            <SkillBadge skill="Kotlin" icon={<SiKotlin className="text-purple-400" />} />
+            <SkillBadge skill="C / C++" icon={<SiCplusplus className="text-blue-600" />} />
             <SkillBadge skill="MySQL" icon={<SiMysql className="text-blue-500" />} />
-
-            
+            <SkillBadge skill="MongoDB" icon={<SiMongodb className="text-green-400" />} />
+            <SkillBadge skill="Cloud Firestore" icon={<SiFirebase className="text-yellow-400" />} />
+            <SkillBadge skill="Docker" icon={<FaDocker className="text-blue-400" />} />
+            <SkillBadge skill="Postman" icon={<SiPostman className="text-orange-500" />} />
+            <SkillBadge skill="JWT Auth" icon={<IoShieldCheckmark className="text-green-500" />} />
           </div>
         </div>
 

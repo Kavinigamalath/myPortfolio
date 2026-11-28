@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { FaFileDownload, FaHome, FaProjectDiagram, FaTools, FaGraduationCap, FaEnvelope } from 'react-icons/fa';
+import { FaFileDownload, FaHome, FaProjectDiagram, FaFlask, FaTools, FaGraduationCap, FaEnvelope } from 'react-icons/fa';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,7 +22,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 50);
       
       // Section detection logic
-      const sections = ['home', 'projects', 'skills', 'experience', 'contact'];
+      const sections = ['home', 'projects', 'research', 'skills', 'experience', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -73,6 +73,15 @@ export default function Navbar() {
           >
             Projects
           </NavLink>
+
+          <NavLink 
+            href="#research" 
+            active={activeSection === 'research'} 
+            icon={<FaFlask className="text-xs md:text-base" />}
+            isMobile={isMobile}
+          >
+            Research
+          </NavLink>
           
           <NavLink 
             href="#skills" 
@@ -89,7 +98,7 @@ export default function Navbar() {
             icon={<FaGraduationCap className="text-xs md:text-base" />}
             isMobile={isMobile}
           >
-            experience
+            Experience
           </NavLink>
           
           <NavLink 

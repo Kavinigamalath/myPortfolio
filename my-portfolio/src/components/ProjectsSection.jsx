@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Sphere } from '@react-three/drei'
-import { FiGithub, FiExternalLink, FiCode, FiDatabase, FiCpu, FiLayers, FiSmartphone, FiLayout } from 'react-icons/fi'
-import { FaReact, FaNodeJs, FaFigma } from 'react-icons/fa'
+import { FiGithub, FiExternalLink, FiCode, FiDatabase, FiLayers, FiSmartphone, FiLayout, FiShoppingBag } from 'react-icons/fi'
+import { FaReact, FaFigma } from 'react-icons/fa'
 import { SiOracle } from 'react-icons/si';
 
 function TechSphere() {
@@ -22,10 +22,17 @@ function TechSphere() {
 export default function ProjectsSection() {
   const projects = [
     {
-      title: "Food_ordering and delivery system",
-      description: "Full-stack development used microservice architecture,Developed core microservices for User Service (authentication, authorization, profile management) and Order Service (order lifecycle, status tracking) and also frontend for them using MERN stack Implemented JWT-based authentication with role-based access control (customer/restaurant/admin/delivery person) Designed order processing workflow with MongoDB transactions for data consistency Integrated real-time updates using delivery sevice (Socket.IO) and payment service (order status notifications) Collaborated via Git with CI/CD pipelines (GitHub Actions) and containerized deployment using docker",
+      title: "BeautyFlow: Salon Management System",
+      description: "Led a cross-functional student team as Team Leader to develop a web-based salon management system for a real-world client (Bashi Salon), coordinating project planning and team collaboration. Conducted stakeholder analysis and requirements elicitation, translating business needs into user stories, functional, non-functional, and technical requirements supported by SRS, use case, activity, and sequence diagrams. Led development of the Beauty Product Store Management module and participated in API integration, system testing, and validation following Agile (Kanban) practices throughout the SDLC.",
+      Git_link: "https://github.com/Pramodathukorala/Bashisaloon.git",
+      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "GitHub", "Postman", "Agile (Kanban)"],
+      icon: <FiShoppingBag className="text-sky-400" />
+    },
+    {
+      title: "Food Ordering and Delivery System",
+      description: "Full-stack development using microservice architecture. Developed core microservices for User Service (authentication, authorization, profile management) and Order Service (order lifecycle, status tracking) along with the frontend using the MERN stack. Implemented JWT-based authentication with role-based access control (customer/restaurant/admin/delivery person), designed the order processing workflow with MongoDB transactions for data consistency, integrated real-time updates using delivery service (Socket.IO) and payment service notifications, and collaborated via Git with CI/CD pipelines (GitHub Actions) and Docker containerization.",
       Git_link: "https://github.com/SLIIT-Y3S1-DS-Project/food_ordering_and_delivery_system",
-      tech: ["JavaScript","Node.js", "Express.js", "MongoDB", "React.js","Vite", "JWT", "Docker", "Git (CI/CD pipelines) ","REST APIs","SweetAlert2", "Helmet (HTTP headers)", "Express Rate Limit","app-net"],
+      tech: ["JavaScript", "Node.js", "Express.js", "MongoDB", "React.js", "Vite", "JWT", "Docker", "Git (CI/CD pipelines)", "REST APIs", "SweetAlert2", "Helmet (HTTP headers)", "Express Rate Limit"],
       icon: <FiLayers className="text-sky-400" />
     },
     {
@@ -46,9 +53,9 @@ export default function ProjectsSection() {
     {
       "title": "Customer Management System",
       "description": "Developed a robust web application using Java Servlets, JSP, and MySQL to manage customer data with full CRUD functionality. The system features a responsive UI with custom CSS, Bootstrap, and Font Awesome icons, ensuring a seamless user experience across devices. Implemented security measures like password strength validation, input sanitization, and SQL injection prevention via JDBC prepared statements. The backend leverages Java 17, Servlet 4.0, and Maven for dependency management, while MySQL 8.0 handles data storage with optimized connection pooling. Key highlights include form validations (phone number formatting), modern animations, and a mobile-first design. Hosted on Apache Tomcat 9.0+, this project demonstrates my full-stack proficiency in Java EE technologies and database integration.",
-      "Git_link": "https://github.com/Kavinigamalath/Customer-Management-System", // Update if different
-      "tech": ["Java", "Servlet", "JSP", "MySQL", "Bootstrap", "JDBC"],
-      "icon": <SiOracle className="text-sky-500" /> // Using Java icon as primary technology
+      "Git_link": "https://github.com/Kavinigamalath/customer-management_-Java",
+      "tech": ["Java", "Servlet", "JSP", "MySQL", "HTML5", "CSS3", "Font Awesome", "Bootstrap", "JDBC"],
+      "icon": <SiOracle className="text-sky-500" />
     },
     {
       title: "My Portfolio Website",

@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import Navbar from './components/Navbar';
 import HomeSection from './components/HomeSection';
 import ProjectsSection from './components/ProjectsSection';
+import ResearchSection from './components/ResearchSection';
 import SkillsSection from './components/SkillsSection';
 import ExperienceSection from './components/ExperienceSection';
 import ContactSection from './components/ContactSection';
@@ -131,6 +132,7 @@ function App() {
         <div className="mx-auto w-full max-w-7xl">
         <HomeSection />
         <ProjectsSection />
+        <ResearchSection />
         <SkillsSection />
         <ExperienceSection />
         <ContactSection />
