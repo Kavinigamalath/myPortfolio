@@ -162,7 +162,7 @@ function NavLink({ href, active, icon, children, isMobile }) {
 function CVButton({ isMobile }) {
   return (
     <a
-      href="https://kavinigamalath.github.io/myPortfolio/Kavini_Gamalath_CV.pdf"
+      href={`${import.meta.env.BASE_URL}Kavini_Gamalath_CV.pdf?v=2026`}
       download="Kavini_Gamalath_CV.pdf"
     >
       <motion.button
